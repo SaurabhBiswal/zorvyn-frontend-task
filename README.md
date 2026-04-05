@@ -1,5 +1,7 @@
 # Zorvyn Finance Dashboard - Frontend Intern Assignment
 
+Live Demo: https://zorvyn-frontend-task-rose.vercel.app/
+
 A fully functional, interactive finance dashboard built to demonstrate frontend development capabilities. This project incorporates modern UI design, state management, and data handling techniques focusing on financial activity tracking.
 
 ## Overview of Approach
