@@ -1,71 +1,59 @@
 # Zorvyn Finance Dashboard - Frontend Intern Assignment
 
-A premium, interactive finance dashboard built with **React (Vite)** and **Vanilla CSS**. This project demonstrates high-end UI/UX, modular component architecture, and fintech-focused data handling.
+A fully functional, interactive finance dashboard built to demonstrate frontend development capabilities. This project incorporates modern UI design, state management, and data handling techniques focusing on financial activity tracking.
 
-## 🚀 Live Demo & Selection Strategy
-This submission was designed to exceed the core requirements by incorporating:
-- **Industrial Aesthetic**: A high-contrast "Midnight" theme inspired by leading fintech platforms like Stripe and Revolut.
-- **Glassmorphism UI**: Modern backdrop filters and gradient overlays for a premium feel.
-- **Micro-Animations**: Framer Motion transitions for smooth entrances and state changes (e.g., filtering/adding transactions).
-- **Role-Based Simulation**: A built-in simulator to demonstrate conditional rendering for "Admin" vs "Viewer" roles.
+## Overview of Approach
 
-## ✨ Key Features
-- **Dashboard Overview**: 
-    - Summary Cards (Total Balance, Income, Expenses) with real-time calculations.
-    - **Portfolio Trend**: Interactive Area Chart with gradient fills (Recharts).
-    - **Spending Breakdown**: Categorical Pie Chart for fast data visualization.
-- **Transactions Section**:
-    - Global Search & Filtering (Search by merchant/category).
-    - Dynamic Sorting (Newest first).
-    - Admin-only "Add/Delete" functionality.
-- **Smart Insights**:
-    - Automated detection of highest spending categories.
-    - Monthly cash flow status alerts (Positive vs Caution).
-- **State Management**:
-    - Centralized `AppContext` with `useMemo` for performance-optimized filtering.
-    - **Data Persistence**: Transactions are saved to `localStorage`.
+This project was built from the ground up prioritizing modularity, clean architecture, and user experience. 
 
-## 🛠️ Tech Stack
-- **Framework**: React 18 (Vite)
-- **Styling**: Vanilla CSS (Custom Variable System)
-- **Icons**: Lucide React
-- **Visualization**: Recharts
-- **Animations**: Framer Motion
-- **Performance**: Tailwind Merge & Clsx
+- Technology Stack: Built using React 18 and Vite for fast development and rendering.
+- State Management: Uses React's Context API (AppContext) combined with useMemo to ensure global state (transactions, theming, filters) is efficiently managed without prop drilling. Data persistence is handled via Local Storage to mimic a database connection across page reloads.
+- Styling Architecture: Driven by Tailwind CSS to ensure a highly responsive, atomic CSS design system. Custom Tailwind configuration was used to enforce a premium, high-contrast dark/light mode aesthetic.
+- Component Design: The application is split into atomic components (Sidebar, Dashboard) allowing for clean separation of concerns and easier maintainability.
 
-## 📂 Project Structure
-```text
-src/
-├── components/      # Atomic UI components (Sidebar, Dashboard)
-├── state/           # AppContext & State Logic
-├── index.css        # Global Design System (Themes & Glassmorphism)
-└── App.jsx          # Root Layout & Routing Logic
-```
+## Explanation of Features
 
-## ⚙️ Setup Instructions
-1. **Clone the repository**:
-   ```bash
-   git clone <repository-url>
-   cd zorvyn-frontend-intern-task
-   ```
-2. **Install dependencies**:
-   ```bash
+### Core Features
+
+1. Dashboard Summary
+   - Displays real-time calculations for Total Balance, Monthly Growth, and System Burn.
+   - Features an interactive Area Chart (Recharts) visualizing balance trends over the past days.
+   - Includes a categorical Pie Chart breaking down asset allocation (e.g., Food, Rent, Utilities).
+
+2. Transaction Ledger
+   - A fully verified ledger mapping all mock transactions.
+   - Users can filter by category to quickly observe categorical spending.
+   - Includes full timestamp formatting and merchant details.
+
+3. Role-Based Access Control (RBAC) Simulation
+   - Implements a simulated Admin vs Viewer toggle in the Sidebar.
+   - Viewer: Can only visualize data; write-access actions are disabled and hidden.
+   - Admin: Has full authorization to interact with and delete specific transactions.
+
+4. Dynamic Insights
+   - An intelligent "Flow Insight" panel that automatically calculates the user's highest spending category and alerts them to consider adjusting their asset flow.
+
+### Optional Enhancements Implemented
+
+- Dark Mode Toggle: A fully functional light and dark theme switcher that persists across sessions.
+- Data Persistence: All transaction creations, deletions, and theme choices are saved directly to the browser's localStorage.
+- Export to CSV: A functional utility allowing users to instantly download a raw data file of all active transactions in the ledger.
+- Advanced Sorting: The transaction ledger includes a dropdown to sort data by chronological order (Newest/Oldest) or financial weight (Amount High/Low).
+- Fluid Animations: Integration of Framer Motion to provide structural transition routing and smooth layout recalculations as elements enter or exit the DOM.
+
+## Setup Instructions
+
+Follow these steps to run the project locally on your machine.
+
+1. Clone or extract the project directory.
+2. Open your terminal and navigate into the root folder:
+   cd "zorvyn frontend intern task"
+3. Install the required Node dependencies:
    npm install
-   ```
-3. **Run in development**:
-   ```bash
+4. Start the local Vite development server:
    npm run dev
-   ```
-4. **Build for production**:
-   ```bash
-   npm run build
-   ```
+5. Open your browser and navigate to the provided local host address (usually http://localhost:5173).
 
-## 🛡️ Security & Integrity Simulation
-While this is a frontend-only task, I've simulated:
-- **Transactional Integrity**: Logic to prevent Viewer roles from modifying state.
-- **Persistence Layer**: Mocking an API interaction via `localStorage` to show an understanding of data lifecycles.
-
----
-**Developed by Saurabh Biswal**  
-*Applying for Frontend Developer Intern @ Zorvyn*
+## Developer Note
+Developed by Saurabh Biswal
+Applying for Frontend Developer Intern at Zorvyn
